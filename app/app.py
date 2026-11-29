@@ -103,6 +103,9 @@ def claim(cid):
 
 @app.route("/claim/new", methods=["POST"])
 def new_claim():
+    if "uid" not in session:
+        return redirect(url_for("login"))
+
     db().execute(
         "INSERT INTO claims (user_id, merchant, amount, note, status) "
         "VALUES (?,?,?,?,'pending')",
@@ -158,3 +161,32 @@ def debug_config():
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=True)
+
+
+
+def test_unauthenticated_user_cannot_access_claim(client):
+    response = client.get("/claim/1")
+
+    assert response.status_code == 302
+    assert "/login" in response.location
+
+
+def test_unauthenticated_user_cannot_access_admin_users(client):
+    response = client.get("/admin/users")
+
+    assert response.status_code == 302
+    assert "/login" in response.location
+
+
+def test_unauthenticated_user_cannot_create_claim(client):
+    response = client.post(
+        "/claim/new",
+        data={
+            "merchant": "Test Merchant",
+            "amount": "25.00",
+            "note": "Unauthorised test"
+        }
+    )
+
+    assert response.status_code == 302
+    assert "/login" in response.location

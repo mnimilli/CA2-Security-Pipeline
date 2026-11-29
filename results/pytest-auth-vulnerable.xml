@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="5" time="0.498" timestamp="2026-11-29T18:01:30.346136+00:00" hostname="MNIMILLI"><testcase classname="tests.test_access_control" name="test_user_cannot_access_another_users_claim" time="0.132" /><testcase classname="tests.test_access_control" name="test_staff_cannot_access_admin_user_list" time="0.127" /><testcase classname="tests.test_access_control" name="test_unauthenticated_user_cannot_access_claim" time="0.001" /><testcase classname="tests.test_access_control" name="test_unauthenticated_user_cannot_access_admin_users" time="0.001" /><testcase classname="tests.test_access_control" name="test_unauthenticated_user_cannot_create_claim" time="0.009"><failure message="AssertionError: assert '/login' in '/'&#10; +  where '/' = &lt;WrapperTestResponse streamed [302 FOUND]&gt;.location">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    def test_unauthenticated_user_cannot_create_claim(client):
+        response = client.post(
+            "/claim/new",
+            data={
+                "merchant": "Test Merchant",
+                "amount": "25.00",
+                "note": "Unauthorised test"
+            }
+        )
+    
+        assert response.status_code == 302
+&gt;       assert "/login" in response.location
+E       AssertionError: assert '/login' in '/'
+E        +  where '/' = &lt;WrapperTestResponse streamed [302 FOUND]&gt;.location
+
+tests\test_access_control.py:83: AssertionError</failure></testcase></testsuite></testsuites>

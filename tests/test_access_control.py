@@ -53,3 +53,31 @@ def test_staff_cannot_access_admin_user_list(client):
 
     assert response.status_code == 403
     assert b"Forbidden" in response.data
+
+
+def test_unauthenticated_user_cannot_access_claim(client):
+    response = client.get("/claim/1")
+
+    assert response.status_code == 302
+    assert "/login" in response.location
+
+
+def test_unauthenticated_user_cannot_access_admin_users(client):
+    response = client.get("/admin/users")
+
+    assert response.status_code == 302
+    assert "/login" in response.location
+
+
+def test_unauthenticated_user_cannot_create_claim(client):
+    response = client.post(
+        "/claim/new",
+        data={
+            "merchant": "Test Merchant",
+            "amount": "25.00",
+            "note": "Unauthorised test"
+        }
+    )
+
+    assert response.status_code == 302
+    assert "/login" in response.location
