@@ -1,5 +1,6 @@
 import os
 import sys
+import shutil
 
 os.environ["FLASK_SECRET_KEY"] = "ca2-test-only-secret-key"
 
@@ -15,7 +16,14 @@ import app as flask_app
 
 
 @pytest.fixture
-def client():
+def client(tmp_path, monkeypatch):
+    # Create an isolated copy of the original database for this test.
+    test_db = tmp_path / "expenses_test.db"
+    shutil.copy2(flask_app.DB, test_db)
+
+    # Make the application use the temporary database.
+    monkeypatch.setattr(flask_app, "DB", str(test_db))
+
     flask_app.app.config["TESTING"] = True
 
     with flask_app.app.test_client() as test_client:
