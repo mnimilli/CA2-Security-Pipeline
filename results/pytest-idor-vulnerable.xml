@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="0.467" timestamp="2026-11-29T17:17:14.854294+00:00" hostname="MNIMILLI"><testcase classname="tests.test_access_control" name="test_user_cannot_access_another_users_claim" time="0.134"><failure message="assert 200 == 404&#10; +  where 200 = &lt;WrapperTestResponse streamed [200 OK]&gt;.status_code">client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+
+    def test_user_cannot_access_another_users_claim(client):
+        # Jane logs in
+        login(client, "jdoe", "password1")
+    
+        # Claim 3 belongs to Rob, not Jane
+        response = client.get("/claim/3")
+    
+&gt;       assert response.status_code == 404
+E       assert 200 == 404
+E        +  where 200 = &lt;WrapperTestResponse streamed [200 OK]&gt;.status_code
+
+tests\test_access_control.py:43: AssertionError</failure></testcase><testcase classname="tests.test_access_control" name="test_staff_cannot_access_admin_user_list" time="0.122" /></testsuite></testsuites>
