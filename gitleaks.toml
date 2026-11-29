@@ -3,6 +3,6 @@ useDefault = true
 
 [allowlist]
 paths = [
-    '''^\.venv/''',
-    '''^results/''',
+    '''(^|/)\.venv/''',
+    '''(^|/)results/''',
 ]
